@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: playnow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: playnow
+      POSTGRES_PASSWORD: playnow
+      POSTGRES_DB: playnow
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U playnow']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - playnow-pgdata:/var/lib/postgresql/data
+
+volumes:
+  playnow-pgdata:
